@@ -100,3 +100,13 @@ Si la fuente falla:
 ---
 
 Proyecto desarrollado en Estud-IA · Capa 2 · Análisis de Datos.
+
+## Recomendaciones estratégicas por perfil (Toma de decisiones)
+
+| Perfil / Rol | Dónde enfocar recursos | Justificación basada en datos (`2018–2022`) |
+| :--- | :--- | :--- |
+| **Emprendedor** | Servicios digitales, software (CIIU 62/63) y nichos especializados. | Evitar el **Comercio al por menor (CIIU 47)** generalista, que presenta alta saturación y competencia por precio. |
+| **Empresario** | Proveeduría B2B y servicios corporativos en **La Candelaria, El Poblado y Laureles-Estadio**. | Estas 3 comunas concentran el **49,9%** de las **109.692** empresas clasificadas de Medellín. |
+| **Inversor** | Empresas de base tecnológica, I+D (CIIU 72) y servicios profesionales escalables. | El **Sector Cuaternario** demuestra resiliencia en el quinquenio y capacidad de escalamiento más allá del mercado local. |
+| **Alcalde / Gobernador** | Descentralización productiva hacia comunas periféricas y reconversión digital de Mipymes. | Reducir la brecha territorial (mitad del tejido en 3 comunas) y elevar la productividad del comercio tradicional. |
+
