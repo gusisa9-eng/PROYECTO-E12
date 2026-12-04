@@ -1,4 +1,4 @@
-# Nombre del proyecto
+# Estructura Empresarial y Vocación Productiva en Medellín (2018–2022)
 
 Equipo E12 · Análisis de Datos Básico · Estud-IA (Capa 2)
 
@@ -81,6 +81,20 @@ Si la fuente falla:
 
 - Es **público**: nada de datos personales (nombres, cédulas, teléfonos, correos, direcciones), contraseñas ni llaves.
 - Lo que está en `datos/originales/` no se modifica: se guarda tal como se descargó.
+
+## Hallazgos principales (Corte 2022)
+* **Total de empresas clasificadas:** **109.692** empresas activas en actividades con clasificación CIIU definida.
+* **Alta concentración territorial:** El **49,9%** del tejido empresarial urbano se concentra en apenas tres comunas: **La Candelaria** (líder con **22.912** empresas), **El Poblado** y **Laureles-Estadio**.
+* **Vocación productiva:** Predominio del sector terciario y comercial, encabezado por el **Comercio al por menor (División CIIU 47)**, seguido por servicios de comidas y actividades inmobiliarias.
+* **Dinamismo tecnológico:** Seguimiento diferenciado del Sector Cuaternario / TI (Divisiones CIIU 62, 63 y 72) frente al comercio tradicional durante el quinquenio 2018–2022.
+
+## Estructura del repositorio
+* `datos/`: Conjunto de datos oficial en Excel (`2018–2022`).
+* `consultas/`: Consultas SQL individuales con preguntas de negocio y cifras de control.
+* `cuadernos/`: Script de limpieza, estandarización y cálculo de indicadores en Python (`analisis_e12.py`).
+* `tablero/`: Aplicación interactiva en Streamlit (`app_tablero.py`) y evidencia visual en PDF (`IMAGENES PROYECTO DIC 3 2026.pdf`).
+* `diccionario.md`: Descripción detallada de cada variable y columna de la muestra.
+* `bitácora.md`: Registro cronológico de decisiones metodológicas y limpieza de calidad de datos. 
 - Cada commit dice en su mensaje **qué** se decidió y **por qué**.
 
 ---
