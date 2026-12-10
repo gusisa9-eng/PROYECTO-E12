@@ -15,22 +15,23 @@ def cargar_datos():
     df["Descripción"] = df["Descripción"].astype(str).str.strip().replace({"Sin Ciiu": "Sin CIIU"})
     df = df[df["Descripción"] != "Sin CIIU"].copy()
     
-    columnas_excluir = ["AÑO", "División", "Descripción", "Sin georreferenciar"]
-    territorios = [c for c in df.columns if c not in columnas_excluir]
+    columnas_id = ["AÑO", "División", "Descripción"]
+    territorios_totales = [c for c in df.columns if c not in columnas_id]
     comunas = [
-        c for c in territorios if c not in [
-            "SAN SEBASTIAN DE PALMITAS", "SAN CRISTOBAL", "ALTAVISTA",
-            "SAN ANTONIO DE PRADO", "SANTA ELENA"
+        c for c in territorios_totales if c not in [
+            "PALMITAS", "SAN CRISTOBAL", "ALTAVISTA",
+            "SAN ANTONIO DE PRADO", "SANTA ELENA", "Sin georreferenciar"
         ]
     ]
     
-    for col in territorios:
+    for col in territorios_totales:
         df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0)
         
-    df["Total_Medellin"] = df[territorios].sum(axis=1)
-    return df, comunas, territorios
+    # Incluye 'Sin georreferenciar' para mantener comparabilidad interanual (2018-2022)
+    df["Total_Medellin"] = df[territorios_totales].sum(axis=1)
+    return df, comunas
 
-df, comunas, territorios = cargar_datos()
+df, comunas = cargar_datos()
 
 # Filtro lateral por año
 anio_sel = st.sidebar.selectbox("Selecciona el año de análisis:", sorted(df["AÑO"].unique(), reverse=True))
@@ -44,7 +45,7 @@ empresas_lider = int(ventas_comunas.iloc[0])
 top3_pct = (ventas_comunas.iloc[:3].sum() / ventas_comunas.sum()) * 100
 
 col1, col2, col3 = st.columns(3)
-col1.metric(f"Total Empresas Activas ({anio_sel})", f"{total_empresas:,}".replace(",", "."))
+col1.metric(f"Total Empresas Activas ({anio_sel})", f"{total_empresas:,}".replace(",", "."), "Incluye Sin georreferenciar")
 col2.metric("Comuna Líder", comuna_lider, f"{empresas_lider:,} empresas".replace(",", "."))
 col3.metric("Concentración Top 3 Comunas", f"{top3_pct:.1f}%".replace(".", ","), "Candelaria, Poblado y Laureles")
 
@@ -97,7 +98,7 @@ with g3:
     st.plotly_chart(fig3, use_container_width=True)
 
 with g4:
-    st.subheader("4. Variación Neta Interanual del Tejido Empresarial (2018–2022)")
+    st.subheader("4. Variación Neta Interanual Real (2018–2022)")
     df_neta = df.groupby("AÑO")["Total_Medellin"].sum().reset_index().sort_values("AÑO")
     df_neta["Variacion_Neta"] = df_neta["Total_Medellin"].diff().fillna(0).astype(int)
     df_neta["Estado"] = df_neta["Variacion_Neta"].apply(
@@ -113,7 +114,3 @@ with g4:
         labels={"AÑO": "Año", "Variacion_Neta": "Saldo Neto de Empresas"}
     )
     fig4.update_xaxes(dtick=1)
-    fig4.update_traces(textposition="outside")
-    fig4.update_layout(height=400)
-    st.plotly_chart(fig4, use_container_width=True)
-
