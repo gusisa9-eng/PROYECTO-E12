@@ -1,66 +1,69 @@
 import pandas as pd
+import numpy as np
+from pathlib import Path
 
-# 1. Cargar únicamente la base de datos original en Excel de PROYECTO-E12
-ruta_excel = "../datos/Estructura_empresarial_Medellín_según_comunas_y_divisiones_de_la_CIIU_20261120.xlsx"
-df = pd.read_excel(ruta_excel)
+# 1. Carga de datos oficiales
+ruta_base = Path(__file__).resolve().parent.parent
+archivo_excel = ruta_base / "datos" / "Estructura_empresarial_Medellín_según_comunas_y_divisiones_de_la_CIIU_20261120.xlsx"
+df = pd.read_excel(archivo_excel)
 
-# 2. Limpieza de calidad de datos
-df['Descripción'] = df['Descripción'].replace({'Sin Ciiu': 'Sin CIIU'})
-df_valido = df[df['Descripción'] != 'Sin CIIU'].copy()
+# 2. Limpieza y estandarización
+df["Descripción"] = df["Descripción"].astype(str).str.strip().replace({"Sin Ciiu": "Sin CIIU"})
+df_limpio = df[df["Descripción"] != "Sin CIIU"].copy()
 
-# Identificar columnas de comunas y corregimientos
-columnas_excluir = ['AÑO', 'División', 'Descripción', 'Sin georreferenciar']
-comunas = [c for c in df_valido.columns if c not in columnas_excluir]
-df_valido['Total_Medellin'] = df_valido[comunas].sum(axis=1)
+columnas_id = ["AÑO", "División", "Descripción"]
+columnas_territorio = [c for c in df_limpio.columns if c not in columnas_id]
+columnas_georref = [c for c in columnas_territorio if c != "Sin georreferenciar"]
+comunas = [
+    c for c in columnas_georref if c not in [
+        "PALMITAS", "SAN CRISTOBAL", "ALTAVISTA", "SAN ANTONIO DE PRADO", "SANTA ELENA"
+    ]
+]
 
-# --- INDICADOR 1: Tasa de Crecimiento Neto Empresarial (2018 vs. 2022) ---
-emp_2018 = df_valido[df_valido['AÑO'] == 2018].groupby(['División', 'Descripción'])['Total_Medellin'].sum()
-emp_2022 = df_valido[df_valido['AÑO'] == 2022].groupby(['División', 'Descripción'])['Total_Medellin'].sum()
+for col in columnas_territorio:
+    df_limpio[col] = pd.to_numeric(df_limpio[col], errors="coerce").fillna(0)
 
-indicadores_sector = pd.DataFrame({'Empresas_2018': emp_2018, 'Empresas_2022': emp_2022}).fillna(0)
-indicadores_sector['Crecimiento_Neto_%'] = (
-    (indicadores_sector['Empresas_2022'] - indicadores_sector['Empresas_2018']) / 
-    indicadores_sector['Empresas_2018'].replace(0, 1)
-) * 100
+# Total municipal real (incluye 'Sin georreferenciar' para evitar ruptura metodológica en 2021)
+df_limpio["Total_Medellin"] = df_limpio[columnas_territorio].sum(axis=1)
+# Total georreferenciado (solo comunas y corregimientos)
+df_limpio["Total_Georreferenciado"] = df_limpio[columnas_georref].sum(axis=1)
 
-# --- INDICADOR 2: Índice de Concentración Territorial (Top 3 Comunas en 2022) ---
-df_2022 = df_valido[df_valido['AÑO'] == 2022]
-totales_comuna_2022 = df_2022[comunas].sum().sort_values(ascending=False)
-concentracion_top3 = (totales_comuna_2022.head(3) / totales_comuna_2022.sum()) * 100
+# 3. Indicador 1: Evolución y variación neta anual de Medellín (2018-2022)
+evolucion_anual = (
+    df_limpio.groupby("AÑO")[["Total_Medellin", "Total_Georreferenciado", "Sin georreferenciar"]]
+    .sum()
+    .reset_index()
+    .sort_values("AÑO")
+)
+evolucion_anual["Variacion_Neta_Real"] = evolucion_anual["Total_Medellin"].diff()
 
-# --- INDICADOR 3: Participación por Sector Económico en 2022 (Vocación Productiva) ---
-indicadores_sector['Participacion_2022_%'] = (
-    indicadores_sector['Empresas_2022'] / indicadores_sector['Empresas_2022'].sum()
-) * 100
+# 4. Indicador 2: Crecimiento sectorial 2018 vs. 2022 (con control de base cero)
+pivote_sector = (
+    df_limpio[df_limpio["AÑO"].isin([2018, 2022])]
+    .pivot_table(index=["División", "Descripción"], columns="AÑO", values="Total_Medellin", aggfunc="sum")
+    .fillna(0)
+    .reset_index()
+)
 
-# --- INDICADOR 4: Dinamismo Sector Cuaternario (TI/I+D: CIIU 62, 63, 72) vs. Comercio (CIIU 47) ---
-cuaternario = df_valido[df_valido['División'].isin([62, 63, 72])].groupby('AÑO')['Total_Medellin'].sum()
-comercio = df_valido[df_valido['División'] == 47].groupby('AÑO')['Total_Medellin'].sum()
-dinamismo = pd.DataFrame({
-    'Sector_Cuaternario_TI': cuaternario,
-    'Comercio_Tradicional_47': comercio
-})
+def calcular_crecimiento(fila):
+    base_2018 = fila[2018]
+    final_2022 = fila[2022]
+    if base_2018 == 0:
+        return "No calculable"
+    variacion = ((final_2022 - base_2018) / base_2018) * 100
+    return f"{variacion:.2f}%"
 
-# --- COMPARACIÓN TERRITORIAL: Comunas Tradicionales vs. Comunas de Expansión (2018-2022) ---
-df_2018 = df_valido[df_valido['AÑO'] == 2018]
-comparacion_comunas = pd.DataFrame({
-    'Total_2018': df_2018[comunas].sum(),
-    'Total_2022': df_2022[comunas].sum()
-})
-comparacion_comunas['Variacion_%'] = (
-    (comparacion_comunas['Total_2022'] - comparacion_comunas['Total_2018']) / 
-    comparacion_comunas['Total_2018'].replace(0, 1)
-) * 100
+pivote_sector["Crecimiento_2018_2022"] = pivote_sector.apply(calcular_crecimiento, axis=1)
 
-# --- MOSTRAR RESULTADOS ---
-print("=== 1. TOP 5 SECTORES CON MAYOR PARTICIPACIÓN EN 2022 ===")
-print(indicadores_sector.sort_values(by='Empresas_2022', ascending=False).head(5).round(2))
+# 5. Indicador 3: Concentración territorial Top 3 comunas (2022)
+df_2022 = df_limpio[df_limpio["AÑO"] == 2022]
+ranking_comunas = df_2022[comunas].sum().sort_values(ascending=False)
+concentracion_top3 = (ranking_comunas.iloc[:3].sum() / ranking_comunas.sum()) * 100
 
-print("\n=== 2. ÍNDICE DE CONCENTRACIÓN TERRITORIAL (TOP 3 COMUNAS 2022) ===")
-print(concentracion_top3.round(2))
-
-print("\n=== 3. EVOLUCIÓN SECTOR CUATERNARIO VS. COMERCIO TRADICIONAL (2018-2022) ===")
-print(dinamismo)
-
-print("\n=== 4. CRECIMIENTO POR COMUNA (2018 VS. 2022) ===")
-print(comparacion_comunas.sort_values(by='Total_2022', ascending=False).round(2))
+print("=== EVOLUCIÓN TOTAL MEDELLÍN (INCLUYE SIN GEORREFERENCIAR) ===")
+print(evolucion_anual.to_string(index=False))
+print(f"\nTotal Medellín 2022 (con Sin georreferenciar): {int(df_2022['Total_Medellin'].sum()):,}")
+print(f"Total Georreferenciado 2022 (comunas + corregimientos): {int(df_2022['Total_Georreferenciado'].sum()):,}")
+print(f"Concentración Top 3 Comunas (2022): {concentracion_top3:.1f}%")
+print("\n=== CRECIMIENTO SECTORIAL 2018 vs. 2022 (MUESTRA) ===")
+print(pivote_sector.head(10).to_string(index=False))
