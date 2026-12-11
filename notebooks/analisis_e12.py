@@ -11,14 +11,17 @@ df = pd.read_excel(archivo_excel)
 df["Descripción"] = df["Descripción"].astype(str).str.strip().replace({"Sin Ciiu": "Sin CIIU"})
 df_limpio = df[df["Descripción"] != "Sin CIIU"].copy()
 
-columnas_id = ["AÑO", "División", "Descripción"]
-columnas_territorio = [c for c in df_limpio.columns if c not in columnas_id]
-columnas_georref = [c for c in columnas_territorio if c != "Sin georreferenciar"]
 comunas = [
-    c for c in columnas_georref if c not in [
-        "PALMITAS", "SAN CRISTOBAL", "ALTAVISTA", "SAN ANTONIO DE PRADO", "SANTA ELENA"
-    ]
+    "POPULAR", "SANTA CRUZ", "MANRIQUE", "ARANJUEZ", "CASTILLA",
+    "DOCE DE OCTUBRE", "ROBLEDO", "VILLA HERMOSA", "BUENOS AIRES",
+    "LA CANDELARIA", "LAURELES-ESTADIO", "LA AMERICA", "SAN JAVIER",
+    "EL POBLADO", "GUAYABAL", "BELEN"
 ]
+corregimientos = [
+    "PALMITAS", "SAN CRISTOBAL", "ALTAVISTA", "SAN ANTONIO DE PRADO", "SANTA ELENA"
+]
+columnas_georref = comunas + corregimientos
+columnas_territorio = columnas_georref + ["Sin georreferenciar"]
 
 for col in columnas_territorio:
     df_limpio[col] = pd.to_numeric(df_limpio[col], errors="coerce").fillna(0)
