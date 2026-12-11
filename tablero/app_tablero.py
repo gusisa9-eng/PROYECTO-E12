@@ -15,14 +15,16 @@ def cargar_datos():
     df["Descripción"] = df["Descripción"].astype(str).str.strip().replace({"Sin Ciiu": "Sin CIIU"})
     df = df[df["Descripción"] != "Sin CIIU"].copy()
     
-    columnas_id = ["AÑO", "División", "Descripción"]
-    territorios_totales = [c for c in df.columns if c not in columnas_id]
     comunas = [
-        c for c in territorios_totales if c not in [
-            "PALMITAS", "SAN CRISTOBAL", "ALTAVISTA",
-            "SAN ANTONIO DE PRADO", "SANTA ELENA", "Sin georreferenciar"
-        ]
+        "POPULAR", "SANTA CRUZ", "MANRIQUE", "ARANJUEZ", "CASTILLA",
+        "DOCE DE OCTUBRE", "ROBLEDO", "VILLA HERMOSA", "BUENOS AIRES",
+        "LA CANDELARIA", "LAURELES-ESTADIO", "LA AMERICA", "SAN JAVIER",
+        "EL POBLADO", "GUAYABAL", "BELEN"
     ]
+    corregimientos = [
+        "PALMITAS", "SAN CRISTOBAL", "ALTAVISTA", "SAN ANTONIO DE PRADO", "SANTA ELENA"
+    ]
+    territorios_totales = comunas + corregimientos + ["Sin georreferenciar"]
     
     for col in territorios_totales:
         df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0)
@@ -113,4 +115,3 @@ with g4:
         },
         labels={"AÑO": "Año", "Variacion_Neta": "Saldo Neto de Empresas"}
     )
-    fig4.update_xaxes(dtick=1)
