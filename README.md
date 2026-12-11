@@ -83,8 +83,8 @@ Si la fuente falla:
 - Lo que está en `datos/originales/` no se modifica: se guarda tal como se descargó.
 
 ## Hallazgos principales (Corte 2022)
-* **Total de empresas clasificadas:** **109.948** empresas activas en actividades con clasificación CIIU definida.
-* **Alta concentración territorial:** El **49,9%** del tejido empresarial urbano se concentra en apenas tres comunas: **La Candelaria** (líder con **22.912** empresas), **El Poblado** y **Laureles-Estadio**.
+* **Total de empresas clasificadas:** **110.832** empresas activas en actividades con clasificación CIIU definida.
+* **Alta concentración territorial:** El **52,86%** del tejido empresarial urbano se concentra en apenas tres comunas: **La Candelaria** (líder con **22.912** empresas), **El Poblado** y **Laureles-Estadio**.
 * **Vocación productiva:** Predominio del sector terciario y comercial, encabezado por el **Comercio al por menor (División CIIU 47)**, seguido por servicios de comidas y actividades inmobiliarias.
 * **Dinamismo tecnológico:** Seguimiento diferenciado del Sector Cuaternario / TI (Divisiones CIIU 62, 63 y 72) frente al comercio tradicional durante el quinquenio 2018–2022.
 
