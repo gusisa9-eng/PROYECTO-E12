@@ -15,3 +15,31 @@ Registro cronológico de las decisiones técnicas, hallazgos de calidad de datos
 ### 3. Tratamiento de corregimientos rurales (2018–2020 vs. 2021–2022)
 * **Qué se decidió:** Conservar los valores en `0` de los cinco corregimientos (`PALMITAS`, `SAN CRISTOBAL`, `ALTAVISTA`, `SAN ANTONIO DE PRADO`, `SANTA ELENA`) para el periodo 2018–2020 sin realizar imputaciones artificiales.
 * **Por qué:** En los reportes de 2018 a 2020 las empresas rurales fueron consolidadas bajo la columna `Sin georreferenciar`, comenzando su desagregación territorial explícita a partir de 2021. Documentar este cambio evita interpretar erróneamente los ceros iniciales como ausencia de actividad económica.
+## Ajustes metodológicos de revisión (Diciembre 2026)
+
+1. **Inclusión de «Sin georreferenciar» en el total municipal (2018–2022):**
+   * *Hallazgo:* Entre 2018 y 2020 la base agrupa ~15.000 empresas en la columna `Sin georreferenciar` (15.080 en 2020) que en 2021 pasan a distribuirse en comunas y corregimientos (quedando solo 256 en 2021).
+   * *Decisión:* Se incluyó `Sin georreferenciar` en el cálculo del total anual de Medellín (`Total_Medellin`) en SQL (`04_variacion_neta_anual.sql`), en el script (`analisis_e12.py`) y en el tablero (`app_tablero.py`) para evitar un salto ficticio en 2021 (+22.083 sin esa columna frente a la variación neta real de **+7.259** empresas). Para los rankings internos entre comunas, se mantiene la base georreferenciada.
+
+2. **Tratamiento de crecimientos con base cero (2018 vs. 2022):**
+   * *Decisión:* En `notebooks/analisis_e12.py`, cuando un sector registra `0` empresas en 2018, se eliminó la sustitución artificial `.replace(0, 1)` y se reporta explícitamente como **`No calculable`** para evitar porcentajes distorsionados.
+
+3. **Estandarización de nombres en SQL (`04_variacion_neta_anual.sql`):**
+   * *Decisión:* Se alineó la consulta con la tabla `empresas_medellin`, el nombre exacto de columna `PALMITAS` y el filtro de exclusión sobre `Descripción <> 'Sin CIIU'`.
+
+---
+
+## Registro de uso de Inteligencia Artificial (Requisito del curso)
+
+* **Herramienta utilizada:** Asistente de IA conversacional (Gemini).
+* **Qué se le pidió:**
+  * Estructura inicial y sintaxis para las consultas SQL de agregación (`GROUP BY`, `CASE WHEN` y funciones de ventana `LAG`).
+  * Apoyo en la estructura del script de limpieza en `pandas` y generación de los gráficos interactivos en `Streamlit` y `Plotly`.
+  * Revisión de redacción técnica para la documentación del repositorio (`README.md`, `diccionario.md` y `bitacora.md`).
+* **Qué se cambió y ajustó manualmente:**
+  * Se corrigieron nombres de columnas y archivos específicos de la fuente oficial (`Estructura_empresarial_Medellín_según_comunas_y_divisiones_de_la_CIIU_20261120.xlsx`, `PALMITAS` en lugar de `SAN SEBASTIAN DE PALMITAS` y el filtro de `Sin CIIU` sobre `Descripción` en vez de `División`).
+  * Se ajustó el cálculo del total municipal para sumar `Sin georreferenciar` y corregir la ruptura metodológica de 2021, y se reemplazó la división entre 1 por la etiqueta `"No calculable"`.
+  * Se desactivó la traducción automática del navegador que alteraba palabras reservadas de Python al visualizar el código en GitHub.
+* **Cómo se comprobó:**
+  * Ejecución local del script `analisis_e12.py` y verificación cruzada de los totales por año directamente contra las sumas en Excel.
+  * Ejecución y prueba visual interactiva del tablero en local (`app_tablero.py`) validando cada filtro anual y cada etiqueta de los gráficos.
