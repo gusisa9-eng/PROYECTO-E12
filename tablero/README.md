@@ -1,9 +1,16 @@
 # Tablero de Control — PROYECTO-E12
 
-Visualización interactiva de la estructura empresarial y vocación productiva de Medellín (2018–2022).
+### 1. 📊 Power BI Desktop (Matriz Ejecutiva y Detalle Territorial)
+* **Archivo editable (.pbix):** [`PROYECTO ESTUDIA E-12.pbix`](./PROYECTO%20ESTUDIA%20E-12.pbix)
+* **Vista rápida sin instalar software:** [`PROYECTO ESTUDIA E-12.pdf`](./PROYECTO%20ESTUDIA%20E-12.pdf)
+* **Contenido:** Matriz cruzada por Sector Económico (CIIU), Año (2018–2022) y Territorio con niveles desplegables (`+`/`-`), más tarjetas de totales y participación urbana/rural.
 
-* **Código del tablero:** `tablero/app_tablero.py` (desarrollado en Python con Streamlit y Plotly).
-* **Enlace público del tablero:** `PENDIENTE: Pegar URL tras desplegar en Streamlit Cloud o Looker Studio (Sesión 6)`
+### 2. 🌐 Looker Studio / Data Studio (Consulta Web)
+* **Enlace público del tablero:** [Ver informe en Looker Studio](PEGA_AQUÍ_TU_ENLACE_DE_LOOKER_STUDIO)
+* **Respaldo en PDF:** [`GRAFICOS CALCULO INDICADORES DIC 3 2026.pdf`](./GRAFICOS%20CALCULO%20INDICADORES%20DIC%203%202026.pdf)
+
+### 3. 💻 Aplicación Web en Streamlit (Dashboard en Python)
+* **Código fuente:** [`app_tablero.py`](./app_tablero.py) (desarrollado en Python con Streamlit y Plotly).
 
 ## Visualizaciones incluidas
 1. **Tarjetas de control (KPIs):** Total de empresas activas por año, comuna líder y porcentaje de concentración en el Top 3 territorial.
