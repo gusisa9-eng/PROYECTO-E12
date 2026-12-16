@@ -27,7 +27,8 @@ Registro cronológico de las decisiones técnicas, hallazgos de calidad de datos
 3. **Estandarización de nombres en SQL (`04_variacion_neta_anual.sql`):**
    * *Decisión:* Se alineó la consulta con la tabla `empresas_medellin`, el nombre exacto de columna `PALMITAS` y el filtro de exclusión sobre `Descripción <> 'Sin CIIU'`.
 
----
+4. **Conciliación final entre herramientas y evidencia visual (15–16 de diciembre de 2026):**
+   * *Decisión:* Se unificaron los totales y porcentajes en `README.md`, `tablero/README.md` y el **Informe Ejecutivo de Looker Studio** (**110.832** empresas clasificadas = **109.692** en las 16 comunas + **884** en los 5 corregimientos + **256** sin georreferenciar; concentración Top 3 del **52,6 %** urbano). En **Power BI Desktop** (`PROYECTO ESTUDIA E-12.pbix`) se aplicaron los filtros de página `AÑO = 2022` y exclusión de `Sin CIIU`, se ajustó el formato numérico sin abreviación de miles (**110.832** y **103.999**), se eliminaron contenedores vacíos y se reexportó `PROYECTO ESTUDIA E-12.pdf`, adjuntando las capturas de ejecución en `tablero/README.md`.
 
 ## Registro de uso de Inteligencia Artificial (Requisito del curso)
 
