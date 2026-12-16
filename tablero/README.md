@@ -6,7 +6,7 @@
 * **Contenido:** Matriz cruzada por Sector Económico (CIIU), Año (2018–2022) y Territorio con niveles desplegables (`+`/`-`), más tarjetas de totales y participación urbana/rural.
 
 ### 2. 🌐 Looker Studio / Data Studio (Consulta Web)
-* **Enlace público del tablero:** [Ver informe en Looker Studio](PEGA_AQUÍ_TU_ENLACE_DE_LOOKER_STUDIO)
+* **Enlace público del tablero:** [Ver informe en Looker Studio](https://datastudio.google.com/reporting/d27efa3e-e0b7-424e-b58b-8a84ae6779db)
 * **Respaldo en PDF:** [`GRAFICOS CALCULO INDICADORES DIC 3 2026.pdf`](./GRAFICOS%20CALCULO%20INDICADORES%20DIC%203%202026.pdf)
 
 ### 3. 💻 Aplicación Web en Streamlit (Dashboard en Python)
