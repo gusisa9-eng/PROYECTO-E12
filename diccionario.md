@@ -35,12 +35,7 @@ Explica cada columna de tu muestra para que otra persona la entienda sin pregunt
 * **Tipo:** Número entero mayor o igual a 0.
 * **Valores posibles o ejemplo:** `0` entre 2018 y 2020 (estaban consolidados en `Sin georreferenciar`); valores desagregados a partir de `2021` y `2022`.
 
-### `Sin georreferenciar`
-* **Qué significa:** Total de empresas activas cuya dirección comercial no pudo asociarse a una comuna o corregimiento específico en el sistema de información geográfica.
+### Sin georreferenciar
+* **Qué significa:** Total de empresas activas cuya dirección comercial no pudo asociarse a una comuna o corregimiento específico en el sistema de información geográfica (incluyó los registros rurales entre 2018 y 2020). Se suma dentro del total municipal clasificado (**110.832** empresas en 2022).
 * **Tipo:** Número entero mayor o igual a 0.
-* **Valores posibles o ejemplo:** `85`, `412`.
-Usa el código con precaución.
-3. Haz clic en el botón verde Confirma los cambios... arriba a la derecha, escribe Completa diccionario de datos con todas las columnas de la muestra y confirma.
-En cuanto lo guardes, haz clic en bitácora.md en el menú de la izquierda para llenarlo igual de rápido con su plantilla oficial. Avísame cuando estés ahí.
-Hacer una pregunta
-                        
+* **Valores posibles o ejemplo:** `256` (corte 2022), `15.080` (corte 2020).                        
