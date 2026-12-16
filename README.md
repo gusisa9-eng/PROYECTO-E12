@@ -83,10 +83,10 @@ Si la fuente falla:
 - Lo que está en `datos/originales/` no se modifica: se guarda tal como se descargó.
 
 ## Hallazgos principales (Corte 2022)
-* **Total de empresas clasificadas:** **110.832** empresas activas en actividades con clasificación CIIU definida.
-* **Alta concentración territorial:** El **52,86%** del tejido empresarial urbano se concentra en apenas tres comunas: **La Candelaria** (líder con **22.912** empresas), **El Poblado** y **Laureles-Estadio**.
+* **Total de empresas clasificadas:** **110.832 empresas activas** con clasificación CIIU definida (`Descripción <> 'Sin CIIU'`), distribuidas en **109.692** en las 16 comunas urbanas, **884** en los 5 corregimientos y **256** sin georreferenciar.
+* **Alta concentración territorial:** El **52,6 %** del tejido empresarial urbano (tomando como denominador las 109.692 empresas de las 16 comunas) se concentra en apenas tres comunas: **La Candelaria** (líder con 22.912 empresas), **El Poblado** y **Laureles-Estadio**.
 * **Vocación productiva:** Predominio del sector terciario y comercial, encabezado por el **Comercio al por menor (División CIIU 47)**, seguido por servicios de comidas y actividades inmobiliarias.
-* **Dinamismo tecnológico:** Seguimiento diferenciado del Sector Cuaternario / TI (Divisiones CIIU 62, 63 y 72) frente al comercio tradicional durante el quinquenio 2018–2022.
+* **Dinamismo tecnológico:** Seguimiento diferenciado del **Sector Cuaternario / TI (Divisiones CIIU 62, 63 y 72)** frente al comercio tradicional durante el quinquenio 2018–2022 (reportando como *No calculable* los sectores con base cero en 2018).
 
 ## Estructura del repositorio
 * `datos/`: Conjunto de datos oficial en Excel (`2018–2022`).
@@ -106,7 +106,7 @@ Proyecto desarrollado en Estud-IA · Capa 2 · Análisis de Datos.
 | Perfil / Rol | Dónde enfocar recursos | Justificación basada en datos (`2018–2022`) |
 | :--- | :--- | :--- |
 | **Emprendedor** | Servicios digitales, software (CIIU 62/63) y nichos especializados. | Evitar el **Comercio al por menor (CIIU 47)** generalista, que presenta alta saturación y competencia por precio. |
-| **Empresario** | Proveeduría B2B y servicios corporativos en **La Candelaria, El Poblado y Laureles-Estadio**. | Estas 3 comunas concentran el **49,9%** de las **109.692** empresas clasificadas de Medellín. |
+| **Empresario** | Proveeduría B2B y servicios corporativos en **La Candelaria, El Poblado y Laureles-Estadio**. | Estas 3 comunas concentran el **52,6%** de las **109.692** empresas clasificadas de Medellín. |
 | **Inversor** | Empresas de base tecnológica, I+D (CIIU 72) y servicios profesionales escalables. | El **Sector Cuaternario** demuestra resiliencia en el quinquenio y capacidad de escalamiento más allá del mercado local. |
 | **Alcalde / Gobernador** | Descentralización productiva hacia comunas periféricas y reconversión digital de Mipymes. | Reducir la brecha territorial (mitad del tejido en 3 comunas) y elevar la productividad del comercio tradicional. |
 
