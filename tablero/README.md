@@ -25,6 +25,11 @@ streamlit run tablero/app_tablero.py
 ```
 
 ## Capturas de pantalla
-*(Espacio reservado para adjuntar las imágenes `.png` del tablero en ejecución durante la Sesión 6).*
+**Vista en Looker Studio:**
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/ee52f4ff-eaf3-4701-8819-66b41da77dfb" />
+
+**Vista en Power BI Desktop:**
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/d2c7cc0c-c534-4fb3-bd66-2acd68c07197" />
+
 
 
