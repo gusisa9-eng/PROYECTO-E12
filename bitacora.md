@@ -44,3 +44,9 @@ Registro cronológico de las decisiones técnicas, hallazgos de calidad de datos
 * **Cómo se comprobó:**
   * Ejecución local del script `analisis_e12.py` y verificación cruzada de los totales por año directamente contra las sumas en Excel.
   * Ejecución y prueba visual interactiva del tablero en local (`app_tablero.py`) validando cada filtro anual y cada etiqueta de los gráficos.
+
+### 2026-12-16 — Ajustes finales tras revisión de entrega
+* **Corrección de desglose territorial 2022 y denominador:** Se unificó el total municipal de **110.832** empresas (**103.999** en las 16 comunas + **5.693** en los 5 corregimientos [subtotal georreferenciado **109.692**] + **1.140** sin georreferenciar), explicitando que el **52,6 %** de concentración del Top 3 se calcula sobre las **103.999** empresas urbanas y corrigiendo en `diccionario.md` el corte de `256` sin georreferenciar a **2021**.
+* **Límite metodológico por reclasificación en 2021 («Sin CIIU»):** Se documentó en `README.md`, `bitacora.md` y el Informe Ejecutivo de Looker Studio que la categoría *«Sin CIIU»* pasó de **3.119** empresas en 2020 a **24** en 2021, acotando la variación neta total a **+4.164** frente a los **+7.259** registros clasificados.
+* **Depuración de afirmaciones sectoriales:** Se retiraron las menciones sin soporte en la base sobre brechas de oferta en Robledo, Belén y Manrique y liderazgo de actividades profesionales, precisando que el **comercio al por menor** lidera con **26.626 empresas** y que el **sector cuaternario** creció todos los años, incluso en 2020 (**1.949** a **2.900**, **+48,8 %**).
+* **Visualización en Streamlit:** Se agregó `st.plotly_chart(fig4, use_container_width=True)` al final del bloque del gráfico 4 en `tablero/app_tablero.py` y se actualizó el respaldo PDF en `tablero/`.
