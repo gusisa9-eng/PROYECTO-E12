@@ -83,11 +83,10 @@ Si la fuente falla:
 - Lo que está en `datos/originales/` no se modifica: se guarda tal como se descargó.
 
 ## Hallazgos principales (Corte 2022)
-* **Total de empresas clasificadas:** **110.832 empresas activas** con clasificación CIIU definida (`Descripción <> 'Sin CIIU'`), distribuidas en **109.692** en las 16 comunas urbanas, **884** en los 5 corregimientos y **256** sin georreferenciar.
-* **Alta concentración territorial:** El **52,6 %** del tejido empresarial urbano (tomando como denominador las 109.692 empresas de las 16 comunas) se concentra en apenas tres comunas: **La Candelaria** (líder con 22.912 empresas), **El Poblado** y **Laureles-Estadio**.
+* **Total de empresas clasificadas:** **110.832 empresas activas** en 2022, distribuidas en **103.999** en las 16 comunas urbanas, **5.693** en los 5 corregimientos (subtotal georreferenciado de **109.692**) y **1.140** sin georreferenciar.
+* **Alta concentración territorial:** El **52,6 %** del tejido empresarial urbano (tomando como denominador las **103.999** empresas de las 16 comunas) se concentra en apenas tres comunas: **La Candelaria** (líder con 22.912 empresas), **El Poblado** y **Laureles-Estadio**.
 * **Vocación productiva:** Predominio del sector terciario y comercial, encabezado por el **Comercio al por menor (División CIIU 47)**, seguido por servicios de comidas y actividades inmobiliarias.
-* **Dinamismo tecnológico:** Seguimiento diferenciado del **Sector Cuaternario / TI (Divisiones CIIU 62, 63 y 72)** frente al comercio tradicional durante el quinquenio 2018–2022 (reportando como *No calculable* los sectores con base cero en 2018).
-
+* **Dinamismo tecnológico y precisión estadística:** El **Sector Cuaternario / TI (Divisiones CIIU 62, 63 y 72)** creció de forma sostenida todos los años, incluso durante la contracción de 2020 (pasando de **1.949** a **2.900 empresas, +48,8 %** mientras el comercio al por menor retrocedía). Asimismo, en 2021 la variación neta clasificada alcanza **+7.259 empresas** (acotada a **+4.164 empresas** sobre el total general debido a la reclasificación de registros *«Sin CIIU»*, que bajaron de **3.119** en 2020 a **24** en 2021).
 ## Estructura del repositorio
 * `datos/`: Conjunto de datos oficial en Excel (`2018–2022`).
 * `consultas/`: Consultas SQL individuales con preguntas de negocio y cifras de control.
