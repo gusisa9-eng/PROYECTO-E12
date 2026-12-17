@@ -115,3 +115,8 @@ with g4:
         },
         labels={"AÑO": "Año", "Variacion_Neta": "Saldo Neto de Empresas"}
     )
+
+
+
+
+        st.plotly_chart(fig4, use_container_width=True)
