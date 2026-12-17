@@ -38,4 +38,4 @@ Explica cada columna de tu muestra para que otra persona la entienda sin pregunt
 ### Sin georreferenciar
 * **Qué significa:** Total de empresas activas cuya dirección comercial no pudo asociarse a una comuna o corregimiento específico en el sistema de información geográfica (incluyó los registros rurales entre 2018 y 2020). Se suma dentro del total municipal clasificado (**110.832** empresas en 2022).
 * **Tipo:** Número entero mayor o igual a 0.
-* **Valores posibles o ejemplo:** `256` (corte 2022), `15.080` (corte 2020).                        
+* **Valores posibles o ejemplo:** `1.140` (corte 2022), `256` (corte 2021), `15.080` (corte 2020).                      
